@@ -1,5 +1,2 @@
 @echo off
-cd /d "%~dp0"
-start "" http://localhost:4173
-node server.mjs
-pause
+start "" "%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "%~dp0Start-VSA-Lab.ps1"

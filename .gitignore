@@ -3,3 +3,8 @@ qa/
 *.tar.gz
 *.zip
 .site-workflow/
+.env
+.env.*
+!.env.example
+*.csv
+*.log
