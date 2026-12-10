@@ -6,7 +6,7 @@
 
 ติดตั้ง Node.js 22 ขึ้นไป แล้วดับเบิลคลิก `Open-VSA-Lab.cmd` ตัวเปิดจะเริ่มเซิร์ฟเวอร์แบบซ่อนหน้าต่าง รอจนพร้อม แล้วเปิด Edge เป็นหน้าต่างแอป หากไม่มี Edge จะใช้เบราว์เซอร์ปกติ การเปิดซ้ำใช้เซิร์ฟเวอร์เดิม ไม่เริ่มซ้อนหรือเปิดเว็บก่อนเซิร์ฟเวอร์พร้อม หากขาด Node หรือพอร์ตถูกโปรแกรมอื่นใช้จะแสดงข้อความแจ้ง
 
-บนเครื่องที่จัดทำงานนี้มี shortcut `VSA Training Lab` บน Desktop และ `Open-VSA-Training-Lab.cmd` ในโฟลเดอร์ AUCTION TRADE ให้แล้ว Shortcut อ้างอิงตำแหน่งปัจจุบัน หากย้ายโฟลเดอร์ให้ใช้ไฟล์ `.cmd` ภายในโฟลเดอร์แทน
+เปิดโปรแกรมด้วย Open-VSA-Lab.cmd ภายในโฟลเดอร์ หากสร้าง shortcut ไว้แล้วและย้ายโฟลเดอร์ ต้องสร้าง shortcut ใหม่ให้ชี้ไปยังตำแหน่งปัจจุบัน
 
 ปิดหน้าต่างแอปได้ตามปกติ เซิร์ฟเวอร์ภายในเครื่องยังทำงานอยู่ ให้ดับเบิลคลิก `Stop-VSA-Lab.cmd` เมื่อต้องการหยุด โดยตัวปิดตรวจว่าเป็นเซิร์ฟเวอร์จากโฟลเดอร์นี้ก่อนปิด ไม่ปิดโปรแกรมอื่นที่ใช้พอร์ตเดียวกัน
 
@@ -48,7 +48,7 @@ Timestamp ต้องเป็น ISO 8601 พร้อม `Z` หรือ UTC
 
 ## ชุดเรียนรู้ 18 รูปแบบ
 
-**รายการเรียบเรียงใหม่ ยังไม่ได้ตรวจเทียบครบกับ PDF Professional Edition เดิม** แชตอ้างถึง 18 รูปแบบแต่ไม่แสดงรายการทั้งหมด และลิงก์ `sandbox:/mnt/data/...pdf` ไม่ใช่ไฟล์ที่มีให้เข้าถึงในงานนี้
+**รายการ 18 รูปแบบเป็นชุดเรียนรู้ที่เรียบเรียงขึ้น ยังไม่ได้ตรวจเทียบครบกับ PDF Professional Edition และไม่ใช่รายการมาตรฐานสากลที่มีจำนวนตายตัว**
 
 Stopping Volume; Selling Climax; Buying Climax; No Demand; No Supply; Testing Supply; Successful Test; Failed Test; Upthrust; Shakeout; Bottom Reversal; Top Reversal; Two Bar Reversal; Absorption Volume; Effort to Rise; Effort to Fall; End of a Rising Market; Test in a Rising Market.
 
@@ -63,7 +63,7 @@ Stopping Volume; Selling Climax; Buying Climax; No Demand; No Supply; Testing Su
 - Up/Down Bar เทียบ Close ก่อนหน้า แยกจากสีแท่งเทียบ Open–Close
 - No Demand/No Supply เป็น bar signature ได้โดยยังไม่สรุปทิศทาง rubric จะ Neutral ถ้าไม่มี background ลง/ขึ้นตามลำดับ; Test ที่ไม่มี background ขึ้นยังไม่ถือ Strength โดยลำพัง
 - รูปแบบซ้อนกันรับได้หลายคำตอบและ Ambiguous ถ้ามีหลาย candidate; No clear setup ใช้เมื่อไม่เข้าเกณฑ์ กฎอาจพลาดสัญญาณที่คนอ่านเห็นได้ Candidate ที่ระบุ neutral ไม่หักล้าง candidate ที่มีทิศชัด แต่ strength กับ weakness ที่ขัดกันให้ neutral
-- คะแนน 7 ทักษะเทียบกับเกณฑ์ของแอป ไม่ใช่ expert labels ข้อความเหตุผลเก็บไว้ทบทวน ไม่ได้ตรวจด้วย AI หรือครู
+- คะแนน 7 ทักษะเทียบกับเกณฑ์ของแอป ไม่ใช่ expert labels ข้อความเหตุผลเก็บไว้ทบทวน ให้ผู้เรียนทบทวนด้วยตนเอง
 - Successful/Failed Test ติดป้ายเมื่อเห็นแท่งตอบสนองแล้ว ไม่เปลี่ยนป้าย test ย้อนหลัง Confirmation ของสัญญาณอื่นยัง pending ตาม rubric ง่ายนี้ ไม่ใช่ระบบตรวจยืนยันทุกโครงสร้างอัตโนมัติ
 - Forecast ประเมิน Close +5 แท่ง แยกจาก recognition: flat ถ้าผลต่าง ≤0.25× spread เฉลี่ยก่อนสัญญาณ ไม่ได้ให้คะแนนจนเปิดครบ ไม่ใช่ P&L/backtest
 - Failed Patterns ใช้อนาคตอย่างเปิดเผยเพื่อค้นกรณีศึกษา: Strength มี Close หลังสัญญาณต่ำกว่า signal low หรือ Weakness มี Close สูงกว่า signal high ภายใน 5 แท่ง ไม่ใช้ filter นี้คัด Blind test
@@ -85,3 +85,4 @@ IndexedDB เก็บ active dataset หนึ่งชุด การนำ�
 `npm ci` แล้ว `node tests/browser.mjs` — ต้องมี Microsoft Edge ในเครื่องและเปิด `npm start` อยู่ ตรวจ browser acceptance ตาม `docs/VALIDATION.md`
 
 ไม่ได้ทดสอบด้วยข้อมูล NQ/MNQ จริง จึงยังไม่รับรองความแม่นของ labels หรือประสิทธิภาพซื้อขาย
+

@@ -1,4 +1,4 @@
-// Reconstructed teaching selection: the referenced chat did not expose the PDF's full list.
+// Educational selection; pattern definitions can overlap across VSA schools.
 export const patterns = [
  ['stopping','Stopping Volume','strength','ขาลงเริ่มหยุด: กิจกรรมสูง แต่ปิดพ้นจุดต่ำ อาจมีการรับแรงขาย','ขาลงก่อนหน้า + Down Bar, volume ≥ 1.6× ค่าเฉลี่ย 20 แท่ง, close ≥ 45% ของ spread','รอดูการยืนเหนือ low และการทดสอบด้วย volume ลดลง','ปิดต่ำกว่า low ของสัญญาณ; volume สูงอาจเป็นการขายต่อ'],
  ['selling-climax','Selling Climax','strength','การขายรุนแรงช่วงปลายขาลง เป็นเพียงข้อสงสัยว่าเกิด climax','ขาลง + ลงทำ low ใหม่, spread ≥ 1.35×, volume ≥ 2.2×, ปิดพ้น low','Automatic Rally และ Secondary Test ในบริบทถัดไป','ตลาดลงต่อและไม่เกิดการฟื้น; แท่งใหญ่เพียงแท่งเดียวไม่พอ'],
@@ -37,3 +37,4 @@ export const sources=[
  ['Databento · OHLCV schemas','https://databento.com/docs/schemas-and-data-formats/ohlcv'],
  ['CME DataMine · Historical data','https://www.cmegroup.com/datamine.html']
 ];
+
