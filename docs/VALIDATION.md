@@ -4,10 +4,11 @@ Environment: Windows / Node 24.13.0 / Microsoft Edge headless through Playwright
 
 ## Verified
 
-- `npm test`: 10 tests passed. Includes invalid CSV/OHLC/volume/time/calendar, ordered timestamps, timezone conversion, no filling gaps, future independent features/labels/recognition grading, deterministic demo and 18 positive candidate fixtures.
+- `npm test`: 12 tests passed. Includes invalid CSV/OHLC/volume/time/calendar, ordered timestamps, timezone conversion, no filling gaps, future independent features/labels/recognition grading, deterministic demo, 18 positive candidate fixtures and all 18 illustrated OHLCV diagrams with valid candles, accessible names and synthetic disclosure.
 - `npm run build`: Thai locale and Google Font declaration present; all JS modules parse.
 - Browser acceptance: honest initial no-data state, explicit synthetic opt-in, future locked before submitting, Guided/Blind distinction, answer locking, separate partial/complete outcome, 18 Academy entries with filter/detail, review replay without added attempts, failed-pattern hindsight, invalid CSV rejection, valid CSV fixture import, dataset reload from IndexedDB, no page errors, no horizontal page overflow at 390px.
 - Desktop viewport 1440×1100 and mobile viewport 390×844 screenshots inspected. Chart uses responsive coordinates and ordinary volume. Screenshots and machine-readable result are in `qa/` locally, excluded from hosted source.
+- Academy follow-up: each of the 18 cards includes a distinct schematic candlestick/volume illustration; detail views include the larger version, highlighted signal and Thai interpretation. Successful/Failed Test show the test before the response. Desktop and mobile Academy screenshots captured.
 
 ## Verification limits
 

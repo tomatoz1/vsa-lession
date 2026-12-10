@@ -28,8 +28,12 @@ await page.locator('#five').click();assert.match(await page.locator('#outcome').
 assert.ok((await page.evaluate(()=>JSON.parse(localStorage.getItem('vsa-journal-v1'))))[0].outcome);
 await page.screenshot({path:'qa/training-desktop.png',fullPage:true});
 await page.getByRole('button',{name:'Pattern Academy',exact:true}).click();assert.equal(await page.locator('#pattern-cards article').count(),18);
+assert.equal(await page.locator('#pattern-cards svg[role=img]').count(),18);
+await page.screenshot({path:'qa/academy-illustrations.png',fullPage:true});
 await page.locator('#academy-search').fill('No Demand');assert.equal(await page.locator('#pattern-cards article').count(),1);
 await page.getByRole('button',{name:'ศึกษาเงื่อนไขและข้อจำกัด',exact:true}).click();await page.getByRole('heading',{name:'No Demand',exact:true}).waitFor();
+assert.equal(await page.locator('.pattern-detail svg[role=img]').count(),1);
+await page.screenshot({path:'qa/academy-detail.png',fullPage:true});
 await page.getByRole('button',{name:'Review Mistakes',exact:true}).click();await page.getByRole('button',{name:'เปิดโจทย์เดิม',exact:true}).first().click();
 await page.locator('#five').click();assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('vsa-journal-v1')).length),1);
 await page.getByRole('button',{name:'โจทย์ถัดไป',exact:true}).click();await page.locator('#assessment').waitFor();
@@ -52,6 +56,10 @@ for(const view of ['Training Lab','Pattern Academy','Data & Sources','Performanc
  const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);assert.equal(overflow,false,'mobile overflow '+view);
 }
 await page.locator('nav').getByRole('button',{name:'Training Lab',exact:true}).click();await page.screenshot({path:'qa/training-mobile.png',fullPage:true});
+await page.locator('nav').getByRole('button',{name:'Pattern Academy',exact:true}).click();
+await page.locator('[data-pattern="failed-test"]').click();assert.equal(await page.locator('.pattern-detail svg[role=img]').count(),1);
+assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+await page.screenshot({path:'qa/academy-mobile.png',fullPage:true});
 assert.deepEqual(errors,[]);
 await writeFile('qa/browser-results.json',JSON.stringify({passed:true,checks:['empty honest state','synthetic opt-in','future locked','guided/blind','assessment locking','partial/full outcome','academy 18/filter/detail','mistake unscored replay','failed-pattern hindsight','invalid CSV rejected','valid fixture import','IndexedDB reload','390px responsive','no page errors'],note:'Imported test CSV is synthetic and is not a real NQ dataset.'},null,2));
 await browser.close();console.log('Browser acceptance passed (Microsoft Edge, desktop + mobile viewport).');

@@ -46,7 +46,7 @@ Timestamp ต้องเป็น ISO 8601 พร้อม `Z` หรือ UTC
 
 Stopping Volume; Selling Climax; Buying Climax; No Demand; No Supply; Testing Supply; Successful Test; Failed Test; Upthrust; Shakeout; Bottom Reversal; Top Reversal; Two Bar Reversal; Absorption Volume; Effort to Rise; Effort to Fall; End of a Rising Market; Test in a Rising Market.
 
-ทุกหัวข้อมีความหมาย เงื่อนไขฝึก บริบท การยืนยัน และจุดล้มเหลว แยก broader Wyckoff (Accumulation/Distribution, SC–AR–ST, Spring/UTAD, SOS/SOW, LPS/LPSY, Cause and Effect) และ AMT (Acceptance/Rejection, Balance/Imbalance, Value/POC) ชัดเจน ไม่แอบอ้างว่าทุกหัวข้อเป็น VSA pattern และไม่สร้าง profile จากข้อมูลที่ไม่มี
+ทุกหัวข้อมีภาพประกอบแท่งเทียนและ Volume ทั้งการ์ดและหน้ารายละเอียด ไฮไลต์แท่งสำคัญ พร้อมคำอธิบายไทย ภาพเป็น schematic ที่วาดขึ้นเพื่ออธิบาย ไม่ใช่ข้อมูลตลาดจริง ทุกหัวข้อมีความหมาย เงื่อนไขฝึก บริบท การยืนยัน และจุดล้มเหลว แยก broader Wyckoff (Accumulation/Distribution, SC–AR–ST, Spring/UTAD, SOS/SOW, LPS/LPSY, Cause and Effect) และ AMT (Acceptance/Rejection, Balance/Imbalance, Value/POC) ชัดเจน ไม่แอบอ้างว่าทุกหัวข้อเป็น VSA pattern และไม่สร้าง profile จากข้อมูลที่ไม่มี
 
 อ้างอิงหลักการจาก [TradeGuider Strength](https://www.tradeguider.com/hubfs/Website%20PDFs%20(Downloadables)/VSA%20Signs%20of%20strength.pdf) และ [Weakness](https://www.tradeguider.com/hubfs/Website%20PDFs%20(Downloadables)/VSA%20Signs%20of%20weakness.pdf) เรียบเรียงใหม่ ไม่ใช่ผลิตภัณฑ์/หลักสูตรรับรองจากผู้เผยแพร่
 
@@ -72,7 +72,7 @@ IndexedDB เก็บ active dataset หนึ่งชุด การนำ�
 
 ## ตรวจสอบ
 
-`npm test` — 10 Node test cases ครอบคลุม CSV ที่ผิด, timezone, calendar, gap, deterministic demo, causal future independence, pattern overlap, test success/failure timing, 18 candidate fixtures และ contextual neutral
+`npm test` — 12 Node test cases ครอบคลุม CSV ที่ผิด, timezone, calendar, gap, deterministic demo, causal future independence, pattern overlap, test success/failure timing, 18 candidate fixtures, contextual neutral และภาพประกอบ 18 รูปแบบ
 
 `npm run build` — ตรวจไฟล์ static, ภาษา/ฟอนต์ และ syntax ทุกโมดูล ไม่มี bundler
 
