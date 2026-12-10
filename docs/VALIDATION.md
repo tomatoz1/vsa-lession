@@ -1,0 +1,16 @@
+# Validation — 2026-12-10
+
+Environment: Windows / Node 24.13.0 / Microsoft Edge headless through Playwright. Runtime app has no third-party JS dependency; Playwright is development-only.
+
+## Verified
+
+- `npm test`: 10 tests passed. Includes invalid CSV/OHLC/volume/time/calendar, ordered timestamps, timezone conversion, no filling gaps, future independent features/labels/recognition grading, deterministic demo and 18 positive candidate fixtures.
+- `npm run build`: Thai locale and Google Font declaration present; all JS modules parse.
+- Browser acceptance: honest initial no-data state, explicit synthetic opt-in, future locked before submitting, Guided/Blind distinction, answer locking, separate partial/complete outcome, 18 Academy entries with filter/detail, review replay without added attempts, failed-pattern hindsight, invalid CSV rejection, valid CSV fixture import, dataset reload from IndexedDB, no page errors, no horizontal page overflow at 390px.
+- Desktop viewport 1440×1100 and mobile viewport 390×844 screenshots inspected. Chart uses responsive coordinates and ordinary volume. Screenshots and machine-readable result are in `qa/` locally, excluded from hosted source.
+
+## Verification limits
+
+All market-shaped test data was synthetic, including the imported CSV fixture. This tests importing/persistence and causal logic, not exchange data quality or profitability. No actual NQ/MNQ historical file obtained in this run. No actual phone, Safari, Firefox, screen reader session, load benchmark with maximum-size import, expert pattern-label validation, or broker integration tested. Text rationale is self-reviewed, not automatically semantically graded.
+
+The original PDF's full 18-item list was not accessible; curriculum reconstruction is labeled in the app and README. Rule thresholds and proxy background are explicit educational choices. Deployment confirmation, when available, is recorded separately in the handoff.
