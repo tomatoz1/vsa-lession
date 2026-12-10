@@ -1,87 +1,129 @@
-# VSA Training Lab — Thai Learning Edition
+<div align="center">
 
-แอปฝึกอ่าน Volume Spread Analysis แบบ dark mode ใช้ Google Fonts Noto Sans Thai พร้อมศัพท์อังกฤษและคำอธิบายไทย ใช้ browser-local HTML/CSS/JavaScript ไม่มี runtime dependency หรือระบบซื้อขาย
+# VSA Training Lab
 
-## เปิดใช้งานบน Windows
+### อ่านแรง · เข้าใจบริบท · ฝึกตัดสินใจก่อนเห็นอนาคต
 
-ติดตั้ง Node.js 22 ขึ้นไป แล้วดับเบิลคลิก `Open-VSA-Lab.cmd` ตัวเปิดจะเริ่มเซิร์ฟเวอร์แบบซ่อนหน้าต่าง รอจนพร้อม แล้วเปิด Edge เป็นหน้าต่างแอป หากไม่มี Edge จะใช้เบราว์เซอร์ปกติ การเปิดซ้ำใช้เซิร์ฟเวอร์เดิม ไม่เริ่มซ้อนหรือเปิดเว็บก่อนเซิร์ฟเวอร์พร้อม หากขาด Node หรือพอร์ตถูกโปรแกรมอื่นใช้จะแสดงข้อความแจ้ง
+สนามฝึก **Volume Spread Analysis** ภาษาไทย สำหรับเรียนรู้จากกราฟแท่งเทียนและ Volume
 
-บนเครื่องที่จัดทำงานนี้มี shortcut `VSA Training Lab` บน Desktop และ `Open-VSA-Training-Lab.cmd` ในโฟลเดอร์ AUCTION TRADE ให้แล้ว Shortcut อ้างอิงตำแหน่งปัจจุบัน หากย้ายโฟลเดอร์ให้ใช้ไฟล์ `.cmd` ภายในโฟลเดอร์แทน
+**18 Pattern Lessons · Blind Recognition · Bar Replay · CSV Import**
 
-ปิดหน้าต่างแอปได้ตามปกติ เซิร์ฟเวอร์ภายในเครื่องยังทำงานอยู่ ให้ดับเบิลคลิก `Stop-VSA-Lab.cmd` เมื่อต้องการหยุด โดยตัวปิดตรวจว่าเป็นเซิร์ฟเวอร์จากโฟลเดอร์นี้ก่อนปิด ไม่ปิดโปรแกรมอื่นที่ใช้พอร์ตเดียวกัน
+[เริ่มใช้งาน](#เริ่มใช้งาน) · [ภาพหน้าจอ](#ภาพหน้าจอ) · [คู่มือฉบับเต็ม](docs/TECHNICAL-GUIDE.md) · [ผลการทดสอบ](docs/VALIDATION.md)
 
-ใช้ `npm start` เมื่อต้องการดู log และเปิด http://localhost:4173 ด้วยตนเอง กด Ctrl+C เพื่อหยุด ข้อมูลในแอป local และเว็บที่เผยแพร่เป็นคนละ origin/เบราว์เซอร์ จึงไม่แชร์ประวัติการฝึกอัตโนมัติ
+</div>
 
-สำหรับ static hosting ให้นำไฟล์ใน `dist/` ขึ้นเว็บผ่าน HTTPS ใช้งานจาก `file://` โดยตรงไม่ได้ เพราะใช้ ES modules และ IndexedDB
+---
 
-## เริ่มฝึก
+## ฝึกอ่านตลาดอย่างมีเหตุผล
 
-1. หน้าแรกไม่มีข้อมูลตลาดจริง เลือก Data & Sources เพื่อนำเข้า CSV หรือยินยอมเปิดข้อมูลจำลอง
-2. ระบุ NQ/MNQ, สัญญาจริง, ผู้ให้บริการ, session และการต่อสัญญา แล้วเลือกไฟล์ ISO 8601 OHLCV 1 นาที
-3. ประเมินรูปแบบ, Strength/Weakness/Neutral, Background, Effort, Result, Close, Confirmation และทิศทาง Close อีก 5 แท่ง พร้อมจดเหตุผล
-4. ส่งคำตอบเพื่อล็อกการประเมินก่อนเปิดอนาคต เปิดทีละแท่งหรือ replay 5 แท่ง แล้วดูผลแยกจากคะแนน rubric
-5. ดู Performance แยก Blind/Guided และ Review Mistakes เพื่อเปิด snapshot เดิมโดยไม่คิดคะแนนซ้ำ ส่งออกประวัติ JSON เพื่อเก็บสำรอง
+VSA Training Lab ช่วยให้ผู้เรียนประเมินสิ่งที่เกิดขึ้นบนกราฟด้วยตัวเองก่อนเปิดดูแท่งถัดไป เริ่มจาก Background แล้วเชื่อมโยง Volume, Spread และ Closing Position เพื่อเสนอสมมติฐาน พร้อมทบทวนเมื่อผลลัพธ์ไม่เป็นไปตามที่คาด
 
-## สถานะข้อมูลและที่มา
+ออกแบบสำหรับผู้ใช้ภาษาไทย โดยคงศัพท์ต้นฉบับภาษาอังกฤษ ใช้ Dark Mode และ Google Fonts **Noto Sans Thai** เพื่อให้อ่านกราฟและบทเรียนได้ต่อเนื่อง
 
-**ไม่มีข้อมูล NQ/MNQ จริงบรรจุมาในแอปนี้** ชุด demo 480 แท่งสร้างจาก seeded pseudorandom generator เป็นรูปแบบราคา NQ-like เท่านั้น ไม่ได้มาจาก exchange และไม่ใช่ตัวอย่างที่พิสูจน์ประสิทธิภาพการเทรด
+> **สถานะข้อมูล:** ไม่มีข้อมูล NQ/MNQ จริงบรรจุใน repository นำเข้า OHLCV 1 นาทีจากผู้ให้บริการที่คุณมีสิทธิ์ใช้งานได้ หรือทดลองระบบด้วยข้อมูลจำลองที่ติดป้ายชัดเจน ภาพหน้าจอด้านล่างใช้ข้อมูลจำลอง ไม่ใช่หลักฐานผลการซื้อขาย
 
-ตรวจแหล่งข้อมูลเมื่อ 10 ธันวาคม 2026:
+## ภาพหน้าจอ
 
-- [Databento Quickstart](https://databento.com/docs/quickstart): ต้องใช้ API key; มี historical futures และ OHLCV เลือก GLBX.MDP3 / `ohlcv-1m` และสัญญาให้ถูกต้อง การเข้าถึง/ค่าใช้จ่ายขึ้นกับบัญชีและสิทธิ์ ผู้ใช้ดาวน์โหลดจากบัญชีของตนแล้วแปลงชื่อ `ts_event` เป็น `timestamp` ก่อนนำเข้า ไม่ควรใส่ API key ในเว็บนี้
-- [CME DataMine](https://www.cmegroup.com/datamine.html): แหล่งข้อมูลย้อนหลังอย่างเป็นทางการ [API](https://www.cmegroup.com/datamine/datamine-api.html) ใช้เข้าถึงข้อมูลที่ซื้อแล้ว ยังไม่ได้ยืนยันชุด NQ/MNQ นาทีที่ดาวน์โหลดและแจกจ่ายได้โดยไม่ล็อกอิน
-- Broker export: ตรวจว่าเป็น trade volume ของสัญญานั้นจริง ไม่ใช่ CFD/tick volume ตรวจเวลาของ bar (เริ่ม/จบ), session และ roll policy ด้วยตัวเอง
+### Training Lab — ประเมินก่อนเปิดอนาคต
 
-ไม่ได้ซื้อข้อมูล ใช้บัญชีผู้ใช้ หรือดาวน์โหลดจากแหล่งไม่ทราบสิทธิ์ ไฟล์ user CSV มีสถานะ **ยังไม่ยืนยันแหล่งอิสระ** เสมอ ชื่อแหล่งข้อมูลเป็นสิ่งที่ผู้ใช้ระบุ ไม่ใช่การตรวจรับรอง แอปเก็บ filename, SHA-256 ของไฟล์, source, contract, session, roll, import timestamp และช่วงข้อมูล Hash ระบุไฟล์เท่านั้น ไม่ยืนยันความแท้
+กราฟ Candlestick และ Volume ธรรมดา พร้อมแบบประเมินด้านข้าง ล็อกคำตอบก่อนเริ่ม Replay เพื่อแยกการอ่านสัญญาณออกจากการมองย้อนกลับ
 
-NQ และ MNQ มี volume ของตนเอง ห้ามเปลี่ยนชื่อ instrument แล้วอ้างว่าเป็นข้อมูลเดียวกัน Continuous futures และ contract roll อาจสร้าง discontinuity ที่กฎอ่านผิดได้
+![Training Lab ใน Dark Mode พร้อมกราฟข้อมูลจำลองและแบบประเมิน VSA](docs/images/training-lab.png)
 
-## CSV contract
+### Pattern Academy — เรียนรู้ด้วยภาพและเหตุผล
 
-Header: `timestamp,open,high,low,close,volume` รับคอลัมน์อื่นเพิ่มได้แต่ไม่ใช้ คอลัมน์ required ห้ามซ้ำ รองรับ quoted fields และ UTF-8 BOM
+บทเรียนใช้ศัพท์อังกฤษพร้อมคำอธิบายไทย มีภาพประกอบ Candlestick/Volume ไฮไลต์แท่งสำคัญ และอธิบายทั้ง Confirmation กับ Invalidation
 
-Timestamp ต้องเป็น ISO 8601 พร้อม `Z` หรือ UTC offset วินาที 00 เช่น `2025-01-02T09:30:00-05:00` (ตัวอย่างรูปแบบเวลาเท่านั้น) แสดงกราฟเป็น UTC ไม่เดาเขตเวลาจากเครื่อง ไม่รับ local timestamp ที่ไม่มี timezone
+![บทเรียน No Demand พร้อมภาพประกอบจำลอง เงื่อนไข บริบท และจุดล้มเหลว](docs/images/pattern-academy.png)
 
-เรียงจากเก่าไปใหม่ ห้ามเวลาซ้ำ ไม่เรียงใหม่ให้เงียบ ๆ ราคาต้องเป็นบวกและ OHLC สอดคล้องกัน Volume เป็นจำนวนเต็มไม่ติดลบ รวม zero-volume bars ได้แต่ไม่เติมแท่งที่หาย
+*ภาพประกอบใน Academy เป็น schematic สำหรับอธิบายแนวคิด ไม่ใช่ข้อมูลตลาดจริง*
 
-สูงสุด 20 MB / 200,000 แท่ง อย่างน้อย 40 แท่ง ต้องมีช่วงต่อเนื่อง 31 แท่งบริบท/สัญญาณ และอีก 5 แท่งสำหรับ outcome ไม่สร้างโจทย์ข้าม gap ไม่ทำ resample ไม่รองรับหลายสัญญาในไฟล์เดียว ไม่ตรวจ tick size/ชนิด volume/สิทธิ์ใช้งานให้อัตโนมัติ
+## เครื่องมือในสนามฝึก
 
-## ชุดเรียนรู้ 18 รูปแบบ
+| เครื่องมือ | สิ่งที่ได้ฝึก |
+| --- | --- |
+| **Pattern Academy** | ศึกษา 18 รูปแบบ พร้อมภาพ เงื่อนไข บริบท และข้อจำกัด |
+| **Blind Recognition** | จำแนกสิ่งที่เห็นโดยไม่เปิดเผยอนาคต ยอมรับกรณี Ambiguous และ No clear setup |
+| **Market Reading** | ประเมิน Strength, Weakness หรือ Neutral ร่วมกับเหตุผลรายองค์ประกอบ |
+| **Bar Replay** | หลังส่งคำตอบ เปิดอนาคตทีละแท่งหรือดูต่อเนื่อง 5 แท่ง |
+| **Failed Patterns** | ศึกษากรณีล้มเหลวย้อนหลัง แยกจากการทดสอบแบบ Blind |
+| **Performance & Review** | ดูคะแนนรายทักษะ แยก Blind/Guided และทบทวน snapshot ของโจทย์เดิม |
+| **Data & Sources** | นำเข้า CSV พร้อมบันทึกที่มา สัญญา Session และ SHA-256 ของไฟล์ |
 
-**รายการเรียบเรียงใหม่ ยังไม่ได้ตรวจเทียบครบกับ PDF Professional Edition เดิม** แชตอ้างถึง 18 รูปแบบแต่ไม่แสดงรายการทั้งหมด และลิงก์ `sandbox:/mnt/data/...pdf` ไม่ใช่ไฟล์ที่มีให้เข้าถึงในงานนี้
+คะแนนการอ่านรูปแบบและผลคาดการณ์ทิศทางหลัง 5 แท่งแยกจากกัน ข้อความอธิบายเหตุผลของผู้เรียนเก็บไว้ทบทวนด้วยตนเอง ไม่ได้ตรวจความหมายด้วย AI
 
-Stopping Volume; Selling Climax; Buying Climax; No Demand; No Supply; Testing Supply; Successful Test; Failed Test; Upthrust; Shakeout; Bottom Reversal; Top Reversal; Two Bar Reversal; Absorption Volume; Effort to Rise; Effort to Fall; End of a Rising Market; Test in a Rising Market.
+## เริ่มใช้งาน
 
-ทุกหัวข้อมีภาพประกอบแท่งเทียนและ Volume ทั้งการ์ดและหน้ารายละเอียด ไฮไลต์แท่งสำคัญ พร้อมคำอธิบายไทย ภาพเป็น schematic ที่วาดขึ้นเพื่ออธิบาย ไม่ใช่ข้อมูลตลาดจริง ทุกหัวข้อมีความหมาย เงื่อนไขฝึก บริบท การยืนยัน และจุดล้มเหลว แยก broader Wyckoff (Accumulation/Distribution, SC–AR–ST, Spring/UTAD, SOS/SOW, LPS/LPSY, Cause and Effect) และ AMT (Acceptance/Rejection, Balance/Imbalance, Value/POC) ชัดเจน ไม่แอบอ้างว่าทุกหัวข้อเป็น VSA pattern และไม่สร้าง profile จากข้อมูลที่ไม่มี
+### Windows — เปิดเป็นหน้าต่างแอป
 
-อ้างอิงหลักการจาก [TradeGuider Strength](https://www.tradeguider.com/hubfs/Website%20PDFs%20(Downloadables)/VSA%20Signs%20of%20strength.pdf) และ [Weakness](https://www.tradeguider.com/hubfs/Website%20PDFs%20(Downloadables)/VSA%20Signs%20of%20weakness.pdf) เรียบเรียงใหม่ ไม่ใช่ผลิตภัณฑ์/หลักสูตรรับรองจากผู้เผยแพร่
+1. ติดตั้ง **Node.js 22 ขึ้นไป**
+2. ดาวน์โหลด repository ผ่าน **Code → Download ZIP** แล้วแตกไฟล์
+3. ดับเบิลคลิก **`Open-VSA-Lab.cmd`**
 
-## การให้คะแนนและข้อจำกัด
+ตัวเปิดจะเริ่มเซิร์ฟเวอร์ภายในเครื่อง รอจนพร้อม แล้วเปิด Microsoft Edge เป็นหน้าต่างแอป หากไม่มี Edge จะใช้เบราว์เซอร์ปกติ การเปิดซ้ำใช้เซิร์ฟเวอร์เดิม
 
-- Candidates ใช้เฉพาะข้อมูลถึงแท่งโจทย์ ค่าเฉลี่ย volume/spread จาก 20 แท่งก่อน ไม่รวมแท่งโจทย์; background จาก drift 10 แท่งก่อน แบ่ง ±1.5× spread เฉลี่ย
-- Low volume <0.75×, high ≥1.6×, climax ≥2.2×; narrow spread ≤0.8×, wide ≥1.35×; close low ≤30% / high ≥70% เกณฑ์เหล่านี้ตั้งขึ้นเพื่อฝึก **ไม่ใช่ตัวเลขมาตรฐานสากลที่พิสูจน์แล้วบน NQ**
-- Up/Down Bar เทียบ Close ก่อนหน้า แยกจากสีแท่งเทียบ Open–Close
-- No Demand/No Supply เป็น bar signature ได้โดยยังไม่สรุปทิศทาง rubric จะ Neutral ถ้าไม่มี background ลง/ขึ้นตามลำดับ; Test ที่ไม่มี background ขึ้นยังไม่ถือ Strength โดยลำพัง
-- รูปแบบซ้อนกันรับได้หลายคำตอบและ Ambiguous ถ้ามีหลาย candidate; No clear setup ใช้เมื่อไม่เข้าเกณฑ์ กฎอาจพลาดสัญญาณที่คนอ่านเห็นได้ Candidate ที่ระบุ neutral ไม่หักล้าง candidate ที่มีทิศชัด แต่ strength กับ weakness ที่ขัดกันให้ neutral
-- คะแนน 7 ทักษะเทียบกับเกณฑ์ของแอป ไม่ใช่ expert labels ข้อความเหตุผลเก็บไว้ทบทวน ไม่ได้ตรวจด้วย AI หรือครู
-- Successful/Failed Test ติดป้ายเมื่อเห็นแท่งตอบสนองแล้ว ไม่เปลี่ยนป้าย test ย้อนหลัง Confirmation ของสัญญาณอื่นยัง pending ตาม rubric ง่ายนี้ ไม่ใช่ระบบตรวจยืนยันทุกโครงสร้างอัตโนมัติ
-- Forecast ประเมิน Close +5 แท่ง แยกจาก recognition: flat ถ้าผลต่าง ≤0.25× spread เฉลี่ยก่อนสัญญาณ ไม่ได้ให้คะแนนจนเปิดครบ ไม่ใช่ P&L/backtest
-- Failed Patterns ใช้อนาคตอย่างเปิดเผยเพื่อค้นกรณีศึกษา: Strength มี Close หลังสัญญาณต่ำกว่า signal low หรือ Weakness มี Close สูงกว่า signal high ภายใน 5 แท่ง ไม่ใช้ filter นี้คัด Blind test
-- ไม่มี footprint, bid/ask delta, ตัวตนผู้เล่น, ข่าว หรือ Wyckoff phase classification จึงไม่สรุปสาเหตุที่พิสูจน์จาก OHLCV ไม่ได้
-- ไม่มีการปรับ intraday seasonality ของ volume และไม่มี expert calibration; ทักษะรวม Demo และ CSV แต่แสดงจำนวนแต่ละแหล่งและแยก Blind/Guided
+เมื่อต้องการหยุดเซิร์ฟเวอร์ ให้เปิด **`Stop-VSA-Lab.cmd`** การปิดหน้าต่างแอปอย่างเดียวไม่ได้หยุดเซิร์ฟเวอร์
 
-## การเก็บข้อมูล
+### เปิดผ่าน Terminal
 
-IndexedDB เก็บ active dataset หนึ่งชุด การนำเข้าใหม่หรือเลือก demo แทนที่ active dataset ในเบราว์เซอร์ ประวัติใช้ localStorage พร้อม snapshot ต่อโจทย์และเก็บล่าสุด 1,000 โจทย์เท่าที่ quota อนุญาต เมื่อเต็มจะแจ้งเตือนให้ export ประวัติเพื่อสำรอง การเปิด review ไม่เขียนทับ active dataset ที่บันทึก ไม่เพิ่มคะแนนซ้ำ
+```sh
+git clone https://github.com/tomatoz1/vsa-lession.git
+cd vsa-lession
+npm start
+```
 
-ไม่มี cloud sync หรือ account profile การล้างข้อมูลเว็บไซต์/เปลี่ยน browser/เปลี่ยน origin ทำให้ไม่เห็นข้อมูลเดิม หาก storage ถูกปิดกั้นหรือเต็ม การบันทึกอาจล้มเหลวและจะแจ้งผู้ใช้ Google Fonts ต้องใช้อินเทอร์เน็ต มี sans-serif fallback
+จากนั้นเปิด **http://localhost:4173** ตัวแอปไม่ต้องติดตั้งแพ็กเกจเพิ่มเติมเพื่อใช้งานปกติ
 
-## ตรวจสอบ
+## นำเข้าข้อมูล NQ / MNQ ของคุณ
 
-`npm test` — 12 Node test cases ครอบคลุม CSV ที่ผิด, timezone, calendar, gap, deterministic demo, causal future independence, pattern overlap, test success/failure timing, 18 candidate fixtures, contextual neutral และภาพประกอบ 18 รูปแบบ
+เปิด **Data & Sources** แล้วระบุ Instrument, สัญญา, ผู้ให้บริการ, Session และวิธีต่อสัญญา ก่อนเลือกไฟล์ CSV ที่มีคอลัมน์ต่อไปนี้:
 
-`npm run build` — ตรวจไฟล์ static, ภาษา/ฟอนต์ และ syntax ทุกโมดูล ไม่มี bundler
+```csv
+timestamp,open,high,low,close,volume
+```
 
-`npm ci` แล้ว `node tests/browser.mjs` — ต้องมี Microsoft Edge ในเครื่องและเปิด `npm start` อยู่ ตรวจ browser acceptance ตาม `docs/VALIDATION.md`
+- Timestamp ใช้ ISO 8601 พร้อม `Z` หรือ UTC offset เช่น `2025-01-02T09:30:00-05:00`
+- ข้อมูลเรียงจากเก่าไปใหม่ ราคา OHLC ต้องสอดคล้องกัน และ Volume เป็นจำนวนเต็มไม่ติดลบ
+- อย่างน้อย 40 แท่ง ต้องมีช่วงต่อเนื่องเพียงพอสำหรับบริบทและผลลัพธ์อีก 5 แท่ง
+- ไม่เติมแท่งที่ขาด ไม่แปลง NQ เป็น MNQ และไม่รับรองความแท้ของข้อมูลจากชื่อไฟล์หรือ Hash
 
-ไม่ได้ทดสอบด้วยข้อมูล NQ/MNQ จริง จึงยังไม่รับรองความแม่นของ labels หรือประสิทธิภาพซื้อขาย
+ข้อมูลและประวัติฝึกเก็บในเบราว์เซอร์ของผู้ใช้ ไม่มีการอัปโหลด CSV ไปยังเซิร์ฟเวอร์ของแอป การล้างข้อมูลเว็บไซต์หรือเปลี่ยนเบราว์เซอร์อาจทำให้ไม่เห็นข้อมูลเดิม ควรส่งออกประวัติ JSON เพื่อสำรอง
+
+## หลักสูตรและกรอบการตีความ
+
+ชุดเรียนรู้ครอบคลุม Stopping Volume, Selling/Buying Climax, No Demand, No Supply, Testing Supply, Successful/Failed Test, Upthrust, Shakeout, Bottom/Top/Two Bar Reversal, Absorption Volume, Effort to Rise/Fall, End of a Rising Market และ Test in a Rising Market
+
+**Wyckoff และ AMT แสดงเป็นแนวคิดเสริมคนละกลุ่ม** เพื่อไม่ให้สับสนระหว่างรูปแบบระดับแท่ง โครงสร้างตลาด และกรอบการประมูล
+
+รายการ 18 รูปแบบเป็นชุดเรียบเรียงใหม่จากบริบทโครงการ ยังไม่ได้ตรวจเทียบครบกับ PDF Professional Edition เดิม และไม่ใช่บัญชีรูปแบบมาตรฐานสากลที่มีจำนวนตายตัว
+
+> Labels ของแอปเป็น **rule-based candidates** สำหรับฝึก ไม่ใช่ข้อเท็จจริงตลาดหรือคำแนะนำซื้อขาย เกณฑ์ยังไม่ได้สอบเทียบกับ expert labels บน NQ 1 นาที และไม่มี Backtest ที่พิสูจน์ความสามารถทำกำไร
+
+## สำหรับผู้พัฒนา
+
+ใช้ **HTML · CSS · JavaScript ES Modules · SVG · IndexedDB · localStorage** ไม่มี runtime JavaScript dependency และไม่มีระบบส่งคำสั่งซื้อขาย
+
+```sh
+npm ci
+npm test
+npm run build
+```
+
+Browser acceptance ใช้ Microsoft Edge ผ่าน Playwright โดยเปิด `npm start` ไว้อีกหน้าต่าง แล้วรัน:
+
+```sh
+node tests/browser.mjs
+```
+
+ทดสอบล่าสุด: **13 automated tests ผ่าน** พร้อมตรวจการใช้งานใน Edge ที่ขนาด Desktop และ Mobile viewport รวมถึงตัวเปิด Windows, การเปิดซ้ำ และการหยุดเซิร์ฟเวอร์ ดูขอบเขตที่ทดสอบจริงใน [Validation Report](docs/VALIDATION.md)
+
+## เอกสารเพิ่มเติม
+
+- [คู่มือข้อมูล เกณฑ์คะแนน และข้อจำกัดเชิงเทคนิค](docs/TECHNICAL-GUIDE.md)
+- [รายงานการทดสอบและขอบเขตการตรวจสอบ](docs/VALIDATION.md)
+- [TradeGuider — Signs of Strength](https://www.tradeguider.com/hubfs/Website%20PDFs%20(Downloadables)/VSA%20Signs%20of%20strength.pdf)
+- [TradeGuider — Signs of Weakness](https://www.tradeguider.com/hubfs/Website%20PDFs%20(Downloadables)/VSA%20Signs%20of%20weakness.pdf)
+
+---
+
+จัดทำเพื่อการศึกษา ไม่ใช่ผลิตภัณฑ์หรือหลักสูตรที่ได้รับการรับรองจาก TradeGuider และไม่มีการรับรองผลตอบแทนจากการซื้อขาย
