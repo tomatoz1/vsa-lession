@@ -12,6 +12,8 @@ Environment: Windows / Node 24.13.0 / Microsoft Edge headless through Playwright
 
 ## Verification limits
 
+UI refresh, 2026-12-11 (Asia/Bangkok): simplified navigation with consistent SVG icons, neutral dark surfaces, softer accents, consistent form controls, larger two-column Academy cards and removal of duplicate card copy. Re-ran the 12 unit tests, static build and full Edge browser acceptance; desktop and 390px screenshots inspected. No trading/data/scoring logic changed.
+
 All market-shaped test data was synthetic, including the imported CSV fixture. This tests importing/persistence and causal logic, not exchange data quality or profitability. No actual NQ/MNQ historical file obtained in this run. No actual phone, Safari, Firefox, screen reader session, load benchmark with maximum-size import, expert pattern-label validation, or broker integration tested. Text rationale is self-reviewed, not automatically semantically graded.
 
 The original PDF's full 18-item list was not accessible; curriculum reconstruction is labeled in the app and README. Rule thresholds and proxy background are explicit educational choices. Deployment confirmation, when available, is recorded separately in the handoff.
